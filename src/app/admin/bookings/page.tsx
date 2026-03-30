@@ -88,7 +88,7 @@ export default function AdminBookingsPage() {
               id="search-bookings"
             />
           </div>
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
+          <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v || 'all')}>
             <SelectTrigger className="w-40" id="filter-status">
               <SelectValue placeholder="Status" />
             </SelectTrigger>

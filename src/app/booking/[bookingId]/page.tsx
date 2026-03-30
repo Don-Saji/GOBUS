@@ -247,7 +247,7 @@ export default function BookingPage({ params }: { params: Promise<{ bookingId: s
                           <Label htmlFor={`gender-${index}`}>Gender</Label>
                           <Select
                             value={passenger.gender}
-                            onValueChange={(v) => updatePassenger(index, 'gender', v)}
+                            onValueChange={(v) => updatePassenger(index, 'gender', v || 'other')}
                           >
                             <SelectTrigger id={`gender-${index}`}>
                               <SelectValue placeholder="Select" />

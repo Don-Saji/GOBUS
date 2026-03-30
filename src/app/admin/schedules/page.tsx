@@ -113,7 +113,7 @@ export default function AdminSchedulesPage() {
                 <div className="space-y-4">
                   <div className="space-y-2">
                     <Label>Bus</Label>
-                    <Select value={formData.bus_id} onValueChange={v => setFormData({ ...formData, bus_id: v })}>
+                    <Select value={formData.bus_id} onValueChange={v => setFormData({ ...formData, bus_id: v || '' })}>
                       <SelectTrigger><SelectValue placeholder="Select bus" /></SelectTrigger>
                       <SelectContent>
                         {buses.map(b => (<SelectItem key={b.id} value={b.id}>{b.name} ({b.bus_number})</SelectItem>))}
@@ -122,7 +122,7 @@ export default function AdminSchedulesPage() {
                   </div>
                   <div className="space-y-2">
                     <Label>Route</Label>
-                    <Select value={formData.route_id} onValueChange={v => setFormData({ ...formData, route_id: v, ticket_price: routes.find(r => r.id === v)?.base_price || 0 })}>
+                    <Select value={formData.route_id} onValueChange={v => setFormData({ ...formData, route_id: v || '', ticket_price: routes.find(r => r.id === v)?.base_price || 0 })}>
                       <SelectTrigger><SelectValue placeholder="Select route" /></SelectTrigger>
                       <SelectContent>
                         {routes.map(r => (<SelectItem key={r.id} value={r.id}>{r.origin} → {r.destination}</SelectItem>))}

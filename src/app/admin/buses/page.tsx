@@ -157,7 +157,7 @@ export default function AdminBusesPage() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Type</Label>
-                      <Select value={formData.type} onValueChange={v => setFormData({ ...formData, type: v })}>
+                      <Select value={formData.type} onValueChange={v => setFormData({ ...formData, type: v || 'AC' })}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="AC">AC</SelectItem>

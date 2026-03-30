@@ -152,7 +152,7 @@ function SearchContent() {
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-muted-foreground" />
-            <Select value={filterType} onValueChange={setFilterType}>
+            <Select value={filterType} onValueChange={(v) => setFilterType(v || 'all')}>
               <SelectTrigger className="w-40" id="filter-type">
                 <SelectValue placeholder="Bus Type" />
               </SelectTrigger>
@@ -168,7 +168,7 @@ function SearchContent() {
 
           <div className="flex items-center gap-2">
             <SortAsc className="w-4 h-4 text-muted-foreground" />
-            <Select value={sortBy} onValueChange={setSortBy}>
+            <Select value={sortBy} onValueChange={(v) => setSortBy(v || 'departure')}>
               <SelectTrigger className="w-48" id="sort-by">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
